@@ -1,5 +1,8 @@
 {
   "appId": "com.zontes.themes",
   "appName": "ZT Themes",
-  "webDir": "www"
+  "webDir": "www",
+  "android": {
+    "appendUserAgent": "ZTThemes/1.0 (+https://github.com/thaipeter/zontes-themes-)"
+  }
 }
