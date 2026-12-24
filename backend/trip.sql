@@ -1,0 +1,5 @@
+-- โครงตารางสมุดทริปบนคลาวด์ (ติดตั้งแล้ว: migration trip_cloud_sync)
+-- public.trip_items  : 1 แถวต่อ 1 รายการ แยกตามคีย์ (owner_key, kind, id, data jsonb, deleted, seq)
+-- public.trip_sync() : รับรายการที่เปลี่ยน คืนรายการใหม่จากเครื่องอื่น เรียกได้เฉพาะ service_role
+-- storage: trip-photos (ส่วนตัว, เฉพาะ image/jpeg ไม่เกิน 3 MB)
+-- ทางเข้าเดียวคือ Edge Function "trip" ซึ่งตรวจคีย์จาก access_keys ก่อนทุกครั้ง
