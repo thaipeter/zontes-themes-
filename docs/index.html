@@ -24,12 +24,12 @@ button[aria-pressed=true]{background:var(--act);color:var(--on)}:focus-visible{o
 <div id="gate">
   <form id="gateForm">
     <div class="glogo">ZT</div>
-    <h1>ธีมจอ Zontes 368G</h1>
-    <p>ใส่คีย์ที่ได้รับเพื่อเข้าดูและโหลดธีม</p>
-    <input id="gkey" placeholder="คีย์ เช่น ZT-XXXX-XXXX" autocapitalize="characters" autocomplete="off" required>
-    <button class="pri" id="gbtn">เข้าใช้งาน</button>
+    <h1>ZT Rider</h1>
+    <p>สมุดทริป แผนที่ และธีมจอ ในแอปเดียว<br>เข้าครั้งเดียว ไม่ต้องใส่คีย์ซ้ำ</p>
+    <input id="gkey" placeholder="ZT-XXXX-XXXX" aria-label="คีย์ ZT" autocapitalize="characters" autocomplete="off" spellcheck="false" required>
+    <button class="pri" id="gbtn">เข้าสู่ระบบ</button>
     <p id="gerr" role="alert"></p>
-    <a class="tripa" href="trip.html">เปิดสมุดทริป (ไม่ต้องใช้คีย์)</a>
+    <a href="trip.html" style="color:#9fb3c0;display:inline-block;padding:12px">ลองดูก่อน ไม่ล็อกอิน</a>
   </form>
 </div>
 <style>
@@ -46,9 +46,10 @@ button[aria-pressed=true]{background:var(--act);color:var(--on)}:focus-visible{o
 #dlbtn{flex:1;min-height:52px;font-size:16px}
 #dlmsg{font-size:14px;color:var(--mut);margin-top:8px}
 </style>
+<nav id="mnav" aria-label="เมนู" hidden><a href="trip.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21 9 3M19 21 15 3M12 5v2M12 11v2M12 17v2"/></svg>ทริป</a><a href="trip.html#fuel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 11h10M14 13h2a2 2 0 0 1 2 2v2a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>น้ำมัน</a><a href="trip.html#svc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5L3.5 17.200a2 2 0 0 0 3 3l5.700-5.700a4 4 0 0 0 5-5.300L14.800 11.600 12.400 9.200z"/></svg>เซอร์วิส</a><a href="trip.html#old"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M3.500 12a8.500 8.500 0 1 0 2.700-6.200L3.500 8.300M3.500 4v4.300h4.300"/></svg>ประวัติ</a><a href="#" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.500 18a9 9 0 1 1 15 0M12 14l4-5M12 15.200a1.200 1.200 0 1 0 0-.010"/></svg>ธีมจอ</a></nav>
+<style>#mnav{position:fixed;inset:auto 0 0;z-index:8;background:var(--bg);border-top:1px solid var(--fld);display:grid;grid-template-columns:repeat(5,1fr);padding:6px max(8px,calc(50% - 360px)) max(8px,env(safe-area-inset-bottom,0px))}#mnav a{min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;color:var(--mut);text-decoration:none}#mnav a[aria-current]{color:#ff6a3d;font-weight:600}#mnav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}main{padding-bottom:110px!important}#dlbar{bottom:71px!important}</style>
 <main id="app" hidden>
 <h1>ธีมจอของเรา</h1>
-<a class="tripa" href="trip.html" style="margin-bottom:14px">สมุดทริป น้ำมัน และเซอร์วิส</a>
 <style>
 #bezel{background:#08090a;padding:2.2%;border-radius:14px;margin:0 -8px;position:relative}
 #dash{display:block;width:100%;aspect-ratio:16/9;border-radius:4px;background:#1b1d20}
@@ -356,14 +357,18 @@ Promise.all(['italic 700 40px CP','400 40px RO','500 40px Kanit','700 40px Kanit
 /* ===== เชื่อมหลังบ้าน Supabase (URL เต็ม เพราะแอปไม่ได้อยู่โดเมนเดียวกัน) ===== */
 const API='https://zsjonwxlubsuflssrjec.supabase.co/functions/v1/api';
 const dev=(()=>{let d=localStorage.getItem('zt-device');if(!d){d='dev-'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('zt-device',d)}return d})();
-let AUTH=localStorage.getItem('zt-key')||'',FILES={};
+const normKey=t=>{const u=String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,''),m=u.match(/ZT([A-Z0-9]{4})([A-Z0-9]{4})/)||u.match(/^([A-Z0-9]{4})([A-Z0-9]{4})$/);return m?'ZT-'+m[1]+'-'+m[2]:''};
+let AUTH=localStorage.getItem('zt-key')||'',FILES={};if(!AUTH)try{AUTH=JSON.parse(localStorage.getItem('zt-cloud')).key||'';if(AUTH)localStorage.setItem('zt-key',AUTH)}catch{}
+const enter=()=>{$('gate').hidden=true;$('app').hidden=$('mnav').hidden=false;updateDL();loadThemes()};
 async function call(action,extra){try{const r=await fetch(API+'/'+action,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({key:AUTH,device_id:dev,...extra})});return await r.json()}catch{return{ok:false,error:'เชื่อมต่ออินเทอร์เน็ตไม่ได้'}}}
 async function loadThemes(){const d=await call('themes');if(d.ok){FILES={};for(const t of d.themes)FILES[t.slug]=t.has_file}updateDL()}
 function updateDL(){const b=$('dlbtn'),m=$('dlmsg');if(!b)return;if(FILES[K.id]){b.disabled=false;b.textContent='โหลด '+K.name+' ลงรถ';m.textContent=''}else{b.disabled=true;b.textContent='โหลด '+K.name;m.textContent='ธีมนี้กำลังเตรียมไฟล์ ยังโหลดลงรถไม่ได้'}}
 $('dlbtn').onclick=async()=>{const b=$('dlbtn');b.disabled=true;b.textContent='กำลังขอไฟล์...';const d=await call('download',{theme_slug:K.id});if(d.ok&&d.url){$('dlmsg').textContent='ได้ลิงก์แล้ว ขั้นลงรถจะมาเมื่อตัวติดตั้งเสร็จ'}else{$('dlmsg').textContent=d.error||'โหลดไม่ได้'}updateDL()};
-$('glogout').onclick=()=>{localStorage.removeItem('zt-key');AUTH='';$('app').hidden=true;$('gate').hidden=false;$('gkey').value=''};
-$('gateForm').onsubmit=async e=>{e.preventDefault();const k=$('gkey').value.trim().toUpperCase();if(!k)return;const b=$('gbtn');b.disabled=true;b.textContent='กำลังตรวจ...';$('gerr').textContent='';AUTH=k;const d=await call('validate');if(d.ok){localStorage.setItem('zt-key',k);$('gate').hidden=true;$('app').hidden=false;updateDL();loadThemes()}else{$('gerr').textContent=d.error||'คีย์ใช้ไม่ได้';AUTH=''}b.disabled=false;b.textContent='เข้าใช้งาน'};
-if(AUTH){$('gkey').value=AUTH;call('validate').then(d=>{if(d.ok){$('gate').hidden=true;$('app').hidden=false;updateDL();loadThemes()}else{AUTH='';localStorage.removeItem('zt-key')}})}
+$('glogout').onclick=()=>{localStorage.removeItem('zt-key');localStorage.removeItem('zt-cloud');AUTH='';$('app').hidden=$('mnav').hidden=true;$('gate').hidden=false;$('gkey').value=''};
+$('gateForm').onsubmit=async e=>{e.preventDefault();const k=normKey($('gkey').value);if(!k){$('gerr').textContent='คีย์ไม่ครบ ต้องเป็น ZT ตามด้วย 8 ตัว ไม่ต้องใส่ขีดก็ได้';return}const b=$('gbtn');b.disabled=true;b.textContent='กำลังเข้า...';$('gerr').textContent='';AUTH=k;const d=await call('validate');if(d.ok){localStorage.setItem('zt-key',k);location.href='trip.html';return}AUTH='';$('gerr').textContent=!d.error||d.error==='คีย์ใช้ไม่ได้'?'คีย์ไม่ตรง ลองคัดลอกมาใหม่ทั้งบรรทัด':d.error;b.disabled=false;b.textContent='เข้าสู่ระบบ'};
+/* เคยเข้าแล้วเปิดเลย ไม่ลบคีย์ตอนเน็ตหลุด ลบเฉพาะเมื่อเซิร์ฟเวอร์บอกว่าคีย์ใช้ไม่ได้ */
+if(AUTH){enter();call('validate').then(d=>{if(!d.ok&&/^คีย์/.test(d.error||''))$('glogout').onclick(),$('gerr').textContent=d.error})}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
 
 }
 </script>
