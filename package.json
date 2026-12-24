@@ -1,0 +1,16 @@
+{
+  "name": "zontes-themes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZT Themes: Zontes 368G dashboard themes app",
+  "scripts": {
+    "sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/android": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}
