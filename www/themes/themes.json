@@ -270,6 +270,60 @@
   "version": 1
  },
  {
+  "slug": "live-neon",
+  "name": "ถนนนีออนกลางฝน",
+  "note": "แนวในเมือง ตึกไฟนีออนวิ่งผ่าน ฝนเอียงตามความเร็ว",
+  "file": "themes/live-neon.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm",
+   "tmp",
+   "tf",
+   "tr",
+   "odo",
+   "trip"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "live-pine",
+  "name": "ป่าสนเช้าหมอก",
+  "note": "แนวทัวริ่ง ต้นสนวิ่งผ่านเป็นชั้น หมอกลอยช้าๆ",
+  "file": "themes/live-pine.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm",
+   "tmp",
+   "tf",
+   "tr",
+   "odo",
+   "trip"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "live-track",
+  "name": "สนามแข่งพลบค่ำ",
+  "note": "แนวสปอร์ต ขอบสนามแดงขาวพุ่งเข้าหา เร็วตามคันเร่ง",
+  "file": "themes/live-track.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm",
+   "tmp",
+   "tf",
+   "tr",
+   "odo",
+   "trip"
+  ],
+  "version": 1
+ },
+ {
   "slug": "my-photo",
   "name": "ธีมรูปของฉัน",
   "note": "ใส่รูปหรือวิดีโอเองในหน้าธีมจอ แล้วกดบันทึกเป็นไฟล์ธีม",
