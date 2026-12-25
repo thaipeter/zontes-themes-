@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>ตรวจจอรถ · ZT Rider</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0e1112">
+<style>
+@font-face{font-family:'Anuphan';font-weight:400;font-display:swap;src:url(fonts/anuphan-thai-400-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Anuphan';font-weight:400;font-display:swap;src:url(fonts/anuphan-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Anuphan';font-weight:600;font-display:swap;src:url(fonts/anuphan-thai-600-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Anuphan';font-weight:600;font-display:swap;src:url(fonts/anuphan-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+*{box-sizing:border-box}body{margin:0;background:#0e1112;color:#eef2f2;font:17px/1.6 Anuphan,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 18px 48px}
+h1{font-size:28px;line-height:1.25;margin:0 0 6px}h2{font-size:19px;margin:28px 0 8px}
+p,li{color:#c3cccf}.mut{color:#98a4a8;font-size:15px}
+ol{padding-left:22px;margin:0}li{margin:0 0 10px}
+.cmd{display:flex;gap:8px;align-items:stretch;margin:10px 0 4px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:#191e20;border:1px solid #2b3235;border-radius:10px;padding:12px;font:15px/1.4 ui-monospace,Menlo,monospace;color:#fff}
+.cmd button{flex:none;min-width:84px;min-height:46px;border-radius:10px;border:1px solid #ff6a3d;background:#ff6a3d;color:#1a0a04;font:600 16px Anuphan,sans-serif}
+.box{background:#191e20;border:1px solid #2b3235;border-radius:14px;padding:14px 16px;margin-top:14px}
+a{color:#ff8a5c}
+button:focus-visible,a:focus-visible{outline:3px solid #ff6a3d;outline-offset:2px}
+</style></head><body><main>
+<h1>ตรวจจอรถ</h1>
+<p>ดูว่าจอรถของคุณเปิดช่องอะไรไว้บ้าง เพื่อให้รู้ว่าแอปจะเชื่อมกับรถและลงธีมได้แค่ไหน</p>
+<div class="box"><b>อ่านอย่างเดียว</b><p class="mut" style="margin:4px 0 0">สคริปต์นี้แค่เชื่อมต่อแล้วอ่าน ไม่ส่งไฟล์ ไม่แก้ ไม่ลบ ไม่ตั้งค่าอะไรในรถ ไม่เดารหัสผ่าน และไม่ส่งผลไปที่ไหน ผลอยู่ในเครื่องคุณ</p></div>
+
+<h2>ขั้นที่ 1 ทำที่บ้าน ตอนมีเน็ต</h2>
+<ol>
+<li>โหลดแอป <b>iSH</b> จาก App Store (ฟรี) ถ้าใช้ Android โหลด <b>Termux</b></li>
+<li>เปิดแอป แล้ววางคำสั่งนี้ กด Enter
+<div class="cmd"><code id="c1">apk add curl; curl -fsSLO https://thaipeter.github.io/zontes-themes-/zt-check.sh; sh zt-check.sh prep</code><button type="button" data-c="c1">คัดลอก</button></div>
+<p class="mut">ใช้เวลาราว 1–2 นาที เห็นคำว่า "เสร็จแล้ว" ก็ปิดได้ ทำครั้งเดียวพอ บน Android ใช้ <code>pkg install curl</code> แทน <code>apk add curl</code></p></li>
+</ol>
+
+<h2>ขั้นที่ 2 ทำที่รถ</h2>
+<ol>
+<li>จอดรถบนขาตั้ง ดับเครื่อง เปิดสวิตช์กุญแจให้จอติด</li>
+<li>ในตั้งค่า Wi-Fi ของมือถือ ต่อ Wi-Fi ของจอรถ ถ้ามือถือบอกว่าไม่มีอินเทอร์เน็ต ให้เลือกใช้ต่อ</li>
+<li>แตะ (i) ข้าง Wi-Fi รถ แล้วจำเลขในช่อง <b>Router</b> ไว้ (เช่น 192.168.1.1)</li>
+<li>เปิด iSH วางคำสั่งนี้ กด Enter แล้วใส่เลข Router (ถ้าไม่รู้ กด Enter ให้หาเอง)
+<div class="cmd"><code id="c2">sh zt-check.sh</code><button type="button" data-c="c2">คัดลอก</button></div>
+<p class="mut">ถ้ามือถือถามว่าให้ iSH ค้นหาอุปกรณ์ในเครือข่ายได้ไหม ให้กดอนุญาต</p></li>
+<li>รอราว 30 วินาที จบแล้ว iSH จะคัดลอกผลไว้ให้ เอาไปวางส่งในแชทกับ Claude ได้เลย</li>
+</ol>
+
+<h2>ผลบอกอะไร</h2>
+<p>จอเปิดช่องไหนไว้บ้าง เช่น หน้าเว็บ SSH Telnet หรือ ADB และถ้าเป็น Android จะบอกรุ่น เวอร์ชัน กับรหัสของโปรแกรมหน้าจอด้วย ข้อมูลนี้ใช้ตัดสินว่าจะทำตัวลงธีมกับป้ายเชื่อมรถให้ใช้ได้จริงแบบไหน</p>
+<p class="mut" style="margin-top:28px"><a href="trip.html">กลับไปสมุดทริป</a></p>
+</main>
+<script>
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{const t=document.getElementById(b.dataset.c).textContent;try{await navigator.clipboard.writeText(t);b.textContent='คัดลอกแล้ว'}catch{b.textContent='กดค้างที่คำสั่ง'}setTimeout(()=>b.textContent='คัดลอก',2000)});
+</script>
+</body></html>
