@@ -3,3 +3,9 @@
 -- public.trip_sync() : รับรายการที่เปลี่ยน คืนรายการใหม่จากเครื่องอื่น เรียกได้เฉพาะ service_role
 -- storage: trip-photos (ส่วนตัว, เฉพาะ image/jpeg ไม่เกิน 3 MB)
 -- ทางเข้าเดียวคือ Edge Function "trip" ซึ่งตรวจคีย์จาก access_keys ก่อนทุกครั้ง
+
+-- แชร์ทริปเป็นลิงก์ (ธ.ค. 2569)
+-- trip_shares(token pk, owner_key, trip_id, created_at, revoked_at) ลิงก์ที่ยังใช้ได้มีได้ 1 อันต่อทริป
+-- trip_share_view(p_token) คืนชื่อทริป วันที่ ระยะทาง และหมุด (ไม่คืนเลขไมล์ ค่าน้ำมัน หรือลิงก์ที่แนบ) เรียกได้เฉพาะ service_role
+-- ฟังก์ชัน trip: action share/unshare ต้องใช้คีย์, GET ?s=<token> เปิดดูได้โดยไม่ต้องมีคีย์ รูปเป็นลิงก์ชั่วคราว 1 ชั่วโมง
+-- ราคาน้ำมัน: ฟังก์ชัน fuel (GET) ดึงจาก ปตท. และบางจาก เก็บในตาราง fuel_prices ครั้งละ 3 ชั่วโมง
