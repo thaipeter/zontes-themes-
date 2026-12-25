@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><title>จอรถจำลอง · ZT Rider</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#0e1112">
+<style>
+@font-face{font-family:'Anuphan';font-weight:400;font-display:swap;src:url(fonts/anuphan-thai-400-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Anuphan';font-weight:400;font-display:swap;src:url(fonts/anuphan-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Anuphan';font-weight:600;font-display:swap;src:url(fonts/anuphan-thai-600-normal.woff2) format('woff2');unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:'Anuphan';font-weight:600;font-display:swap;src:url(fonts/anuphan-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Saira Condensed';font-weight:600;font-display:swap;src:url(fonts/saira-condensed-latin-600-normal.woff2) format('woff2')}
+*{box-sizing:border-box}body{margin:0;background:#0e1112;color:#eef2f2;font:17px/1.55 Anuphan,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 18px 48px}
+h1{font-size:26px;margin:0}.mut{color:#98a4a8;font-size:15px}
+.dash{margin:18px 0;background:#050607;border:3px solid #2b3235;border-radius:22px;padding:18px 20px}
+.top{display:flex;justify-content:space-between;color:#98a4a8;font-size:14px}
+.odo{font:600 64px/1 'Saira Condensed',sans-serif;letter-spacing:1px;margin:10px 0 2px}
+.bar{display:flex;gap:5px;margin-top:12px}.bar i{flex:1;height:14px;border-radius:3px;background:#262c2f}.bar i.on{background:#ff6a3d}
+label{display:block;margin-top:16px;font-size:15px;color:#c3cccf}
+input[type=number]{width:100%;min-height:52px;border-radius:12px;border:1px solid #2b3235;background:#191e20;color:#fff;font:600 22px 'Saira Condensed',sans-serif;padding:0 14px;margin-top:6px}
+input[type=range]{width:100%;margin-top:10px;accent-color:#ff6a3d;min-height:32px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{min-height:48px;border-radius:12px;border:1px solid #2b3235;background:#191e20;color:#eef2f2;font:600 16px Anuphan,sans-serif;padding:0 14px}
+.go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;margin-top:20px;border-radius:14px;background:#ff6a3d;color:#1a0a04;font-weight:600;font-size:18px;text-decoration:none}
+.box{background:#191e20;border:1px solid #2b3235;border-radius:14px;padding:12px 14px;margin-top:16px;font-size:15px;color:#c3cccf}
+code{font-size:13px;word-break:break-all;color:#ffb89f}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ff6a3d;outline-offset:2px}
+</style></head><body><main>
+<h1>จอรถจำลอง</h1>
+<p class="mut">ลองดูว่าแอปรับค่าจากรถยังไง โดยไม่ต้องมีรถ หน้านี้ทำหน้าที่แทนคำสั่งลัดที่จะอ่านจากจอรถจริง</p>
+<div class="dash" aria-label="หน้าจอรถจำลอง">
+<div class="top"><span id="nm">368G</span><span id="clk"></span></div>
+<div class="odo" id="vo">0</div><div class="mut">ไมล์ กม.</div>
+<div class="bar" id="vf" aria-hidden="true"></div><div class="mut" id="vft" style="margin-top:4px"></div>
+</div>
+<label for="odo">เลขไมล์</label>
+<input id="odo" type="number" inputmode="numeric" min="0" max="999999" step="1">
+<div class="row"><button type="button" data-d="10">+10 กม.</button><button type="button" data-d="50">+50 กม.</button><button type="button" data-d="250">+250 กม.</button><button type="button" data-d="-100">−100 (ลองผิด)</button></div>
+<label for="fuel">น้ำมันในถัง <b id="fv"></b></label>
+<input id="fuel" type="range" min="0" max="100" step="5" value="60">
+<a class="go" id="go" href="trip.html">ส่งไปสมุดทริป</a>
+<div class="box" id="note"></div>
+<div class="box">ลิงก์ที่จะส่ง: <code id="url"></code></div>
+<p class="mut" style="margin-top:22px">กด "ตรงกับรถ บันทึก" ในแอป เลขไมล์นี้จะบันทึกเข้าสมุดทริปจริงของคุณ ถ้าแค่อยากดู กด "ไม่บันทึก"</p>
+<p class="mut"><a href="trip.html" style="color:#ff8a5c">กลับไปสมุดทริป</a></p>
+</main>
+<script>
+const $=i=>document.getElementById(i);let cur=0,demo=false;
+try{const d=JSON.parse(localStorage.getItem('zt-trip-v1'));if(d){const n=[d.odo||0,...(d.fuel||[]).filter(x=>!x.est).map(x=>x.odo||0),...(d.trips||[]).map(t=>Math.max(t.startOdo||0,t.endOdo||0)),...(d.pins||[]).map(x=>x.odo||0)];cur=Math.max(0,...n.filter(Number.isFinite))}else demo=true}catch{demo=true}
+$('odo').value=cur?cur+25:8712;
+$('note').textContent=demo?'ในเครื่องนี้ยังไม่มีสมุดทริป หรือยังเป็นข้อมูลตัวอย่าง แอปจะไม่ให้บันทึก ลองเริ่มใช้จริงก่อน':'ไมล์ล่าสุดในแอปของคุณ: '+cur.toLocaleString('en-US')+' กม. ตั้งค่าเริ่มไว้ที่ +25 กม. แล้ว';
+function upd(){const o=Math.max(0,Math.round(+$('odo').value||0)),f=+$('fuel').value;$('vo').textContent=String(o).padStart(5,'0');$('fv').textContent=f+'%';$('vft').textContent='น้ำมัน '+f+'%';
+$('vf').replaceChildren(...Array.from({length:10},(_,i)=>{const e=document.createElement('i');if(i<Math.round(f/10))e.className='on';return e}));
+const u='trip.html#bike?odo='+o+'&fuel='+f+'&name=368G';$('go').href=u;$('url').textContent=u}
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{$('odo').value=Math.max(0,(+$('odo').value||0)+ +b.dataset.d);upd()});
+$('odo').oninput=$('fuel').oninput=upd;
+const tick=()=>$('clk').textContent=new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});tick();setInterval(tick,30000);upd();
+</script>
+</body></html>
