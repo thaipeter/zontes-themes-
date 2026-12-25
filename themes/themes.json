@@ -180,6 +180,96 @@
   "version": 1
  },
  {
+  "slug": "live-cloud",
+  "name": "ทะเลหมอกยามเย็น",
+  "note": "หมอกไหลช้าๆ ใต้ฟ้าส้มชมพู ยิ่งเร็วหมอกยิ่งไหล",
+  "file": "themes/live-cloud.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm",
+   "tmp",
+   "tf",
+   "tr",
+   "odo",
+   "trip"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "live-peak",
+  "name": "ดาวตกเหนือยอดเขา",
+  "note": "ยอดเขาหิมะต้องแสงทอง ดาวตกถี่ขึ้นตามความเร็ว",
+  "file": "themes/live-peak.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm",
+   "tmp",
+   "tf",
+   "tr",
+   "odo",
+   "trip"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "live-galaxy",
+  "name": "กาแล็กซี",
+  "note": "กาแล็กซีหมุนช้าๆ รอบเครื่องสูงยิ่งหมุนเร็วและเรืองแสง",
+  "file": "themes/live-galaxy.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm",
+   "tmp",
+   "tf",
+   "tr",
+   "odo",
+   "trip"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "live-warp",
+  "name": "วาร์ปความเร็วแสง",
+  "note": "เส้นแสงพุ่งตามความเร็วรถ จอดนิ่งดาวก็หยุด",
+  "file": "themes/live-warp.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm",
+   "tmp",
+   "tf",
+   "tr",
+   "odo",
+   "trip"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "live-belt",
+  "name": "แถบดาวเคราะห์น้อย",
+  "note": "หินอวกาศลอยผ่าน ยิ่งเร็วยิ่งผ่านไว",
+  "file": "themes/live-belt.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm",
+   "tmp",
+   "tf",
+   "tr",
+   "odo",
+   "trip"
+  ],
+  "version": 1
+ },
+ {
   "slug": "my-photo",
   "name": "ธีมรูปของฉัน",
   "note": "ใส่รูปหรือวิดีโอเองในหน้าธีมจอ แล้วกดบันทึกเป็นไฟล์ธีม",
