@@ -1,0 +1,132 @@
+[
+ {
+  "slug": "sport-carbon",
+  "name": "สปอร์ตคาร์บอน",
+  "note": "ลายคาร์บอน วงรอบเครื่องโค้งด้านบน เลยหมื่นรอบเป็นโซนแดง",
+  "file": "themes/sport-carbon.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "retro-twin",
+  "name": "เรโทรเข็มคู่",
+  "note": "หน้าปัดกลมสองวงแบบรถคลาสสิก เข็มส้มวิ่งจริงทั้งความเร็วและรอบเครื่อง",
+  "file": "themes/retro-twin.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "touring-map",
+  "name": "ทัวริ่งแผนที่",
+  "note": "ครึ่งซ้ายนำทาง ครึ่งขวาความเร็วกับระยะที่น้ำมันพอวิ่ง แผนที่ในภาพเป็นตัวอย่าง",
+  "file": "themes/touring-map.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "night-minimal",
+  "name": "มินิมอลกลางคืน",
+  "note": "พื้นดำ ตัวเลขบาง แถบรอบเครื่องสีฟ้าอ่อน ไม่แสบตาตอนกลางคืน",
+  "file": "themes/night-minimal.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "hud-future",
+  "name": "HUD ล้ำอนาคต",
+  "note": "วงรอบเครื่องเป็นบล็อก ไล่สีฟ้า ม่วง ชมพู ตามรอบ",
+  "file": "themes/hud-future.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "thai-lacquer",
+  "name": "ลายไทยดำทอง",
+  "note": "ลายกนกมุมจอ กรอบเกียร์ทรงซุ้ม ไฟรอบเป็นเม็ดทอง สามเม็ดท้ายสีแดง",
+  "file": "themes/thai-lacquer.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "rally-bar",
+  "name": "แรลลี่ไฟแถบ",
+  "note": "ไฟรอบเรียงแถวด้านบนแบบรถแรลลี่ เหลือง ส้ม แดง",
+  "file": "themes/rally-bar.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "daylight",
+  "name": "กลางวันแดดจัด",
+  "note": "พื้นสว่าง ตัวอักษรดำหนา อ่านง่ายกลางแดด",
+  "file": "themes/daylight.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "eco",
+  "name": "ประหยัดน้ำมัน",
+  "note": "กิโลต่อลิตรตอนนี้ตัวใหญ่ ยิ่งบิดยิ่งกินน้ำมัน ตัวเลขเป็นค่าจำลอง",
+  "file": "themes/eco.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ },
+ {
+  "slug": "lap-timer",
+  "name": "จับเวลารอบสนาม",
+  "note": "เวลาต่อรอบวิ่งจริง ความเร็วและรอบเครื่องตามคันเร่ง",
+  "file": "themes/lap-timer.html",
+  "size": "800x480",
+  "inputs": [
+   "spd",
+   "gear",
+   "rpm"
+  ],
+  "version": 1
+ }
+]
