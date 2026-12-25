@@ -5,6 +5,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  id-token: write   # ขอโทเคนยืนยันตัวงาน build ไปรับกุญแจเซ็นแอป
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -22,9 +23,46 @@ jobs:
           M=android/app/src/main/AndroidManifest.xml
           sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n    <uses-feature android:name="android.hardware.location.gps" android:required="false" />\n</manifest>#' $M
           grep -q ACCESS_FINE_LOCATION $M
-      - run: chmod +x gradlew && (./gradlew assembleDebug || (sleep 30 && ./gradlew assembleDebug))
+      # เลขเวอร์ชันเพิ่มทุกครั้งที่ build ติดตั้งทับของเดิมได้
+      - name: Version
+        run: |
+          G=android/app/build.gradle
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.${{ github.run_number }}\"/" $G
+          grep -E "versionCode|versionName" $G
+      # กุญแจเดิมทุกครั้ง = อัปเดตทับได้ เก็บใน Supabase ให้เฉพาะงานของ repo นี้บน main
+      - name: Get signing key
+        id: key
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          T=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=zt-signkey" | jq -r .value)
+          echo "::add-mask::$T"
+          R=$(curl -sSf --retry 3 -X POST -H "Authorization: Bearer $T" https://zsjonwxlubsuflssrjec.supabase.co/functions/v1/signkey)
+          P=$(jq -r .pass <<<"$R"); echo "::add-mask::$P"
+          jq -r .ks <<<"$R" | base64 -d > "$RUNNER_TEMP/zt.p12"
+          { echo "ZT_PASS=$P"; echo "ZT_ALIAS=$(jq -r .alias <<<"$R")"; } >> "$GITHUB_ENV"
+      - name: Build
         working-directory: android
+        run: |
+          chmod +x gradlew
+          T=${{ steps.key.outcome == 'success' && 'assembleRelease' || 'assembleDebug' }}
+          ./gradlew $T || (sleep 30 && ./gradlew $T)
+      - name: Sign
+        if: steps.key.outcome == 'success'
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          mkdir -p out
+          $BT/zipalign -p -f 4 android/app/build/outputs/apk/release/app-release-unsigned.apk out/aligned.apk
+          $BT/apksigner sign --ks "$RUNNER_TEMP/zt.p12" --ks-key-alias "$ZT_ALIAS" --ks-pass env:ZT_PASS --key-pass env:ZT_PASS --out out/zt-rider.apk out/aligned.apk
+          rm -f "$RUNNER_TEMP/zt.p12" out/aligned.apk
+          $BT/apksigner verify --print-certs out/zt-rider.apk | grep -i "SHA-256"
+      - name: Fallback (debug key)
+        if: steps.key.outcome != 'success'
+        run: |
+          echo "::warning::รับกุญแจเซ็นแอปไม่ได้ ใช้กุญแจทดสอบแทน ไฟล์นี้ติดตั้งทับแอปเดิมไม่ได้"
+          mkdir -p out && cp android/app/build/outputs/apk/debug/app-debug.apk out/zt-rider-debug.apk
       - uses: actions/upload-artifact@v4
         with:
           name: zt-themes-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: out/*.apk
+          if-no-files-found: error
